@@ -1,13 +1,14 @@
+import "./dns-fix.js";
 import express from "express";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import cors from "cors";
 import morgan from "morgan";
+
 dotenv.config();
 
 import juegosRoutes from "./routes/juegos.routes.js";
 import authRoutes from "./routes/auth.routes.js";
-
 
 const app = express();
 

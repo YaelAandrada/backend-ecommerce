@@ -42,17 +42,17 @@ export const register = async (req, res, next) => {
 
     // Enviar email bienvenida
     await sendEmail({
-      to: user.email,
-      subject: "Bienvenido a GamerStore",
-      html: `
-        <h1>¡Bienvenido a GamerStore!</h1>
-        <p>Hola ${user.username},</p>
-        <p>Gracias por registrarte.</p>
-        <a href="${process.env.FRONTEND_URL}/verify-email/${verificationToken}">
-          Verificar Email
-        </a>
-      `
-    });
+    to: user.email,
+    subject: "Bienvenido a GamerStore",
+    html: `
+      <h1>¡Bienvenido a GamerStore!</h1>
+      <p>Hola ${user.username},</p>
+      <p>Gracias por registrarte.</p>
+      <a href="${process.env.FRONTEND_URL}/verify-email/${verificationToken}">
+        Verificar Email
+      </a>
+    `
+  });
 
     // JWT
     const token = user.generateAuthToken();
@@ -70,7 +70,7 @@ export const register = async (req, res, next) => {
       }
     });
   } catch (error) {
-    next(error);
+    console.error("No se pudo enviar el email de verificación:", error.message);
   }
 };
 
